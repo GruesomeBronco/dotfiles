@@ -33,8 +33,10 @@
     "terminal.integrated.defaultProfile.linux": "zsh",
     // Other settings
     "telemetry.telemetryLevel": "off",
-    "extensions.autoUpdate": false,
+    "extensions.autoUpdate": "off",
     "window.newWindowProfile": "Daffiriniuous",
     "window.menuBarVisibility": "compact",
     "update.mode": "none",
+    "workbench.startupEditor": "none",
+    "explorer.confirmPasteNative": false,
 }
