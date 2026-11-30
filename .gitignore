@@ -1,0 +1,2 @@
+# yazi: плагины ставятся через `ya pkg install` по yazi/package.toml
+yazi/plugins/

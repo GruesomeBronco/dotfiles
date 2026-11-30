@@ -1,4 +1,27 @@
+# Enter: папка -> зайти, файл -> программа по умолчанию (KDE)
+[[mgr.prepend_keymap]]
+on = "<Enter>"
+run = "plugin smart-enter"
+desc = "Enter dir or open file"
+
+# Shift+Enter: файл/папка (или выделенное) в VS Code
+[[mgr.prepend_keymap]]
+on = "<S-Enter>"
+run = "shell 'code %s' --orphan"
+desc = "Open in VS Code"
+
+# F2: переименовать, как в проводнике
 [[mgr.prepend_keymap]]
 on = "<F2>"
-run = "shell 'code %h'"
-desc = "Open in VS Code"
+run = "rename --cursor=before_ext"
+desc = "Rename"
+
+[[mgr.prepend_keymap]]
+on = "<A-e>"
+run = "shell 'dolphin .' --orphan"
+desc = "Open in Dolphin"
+
+[[mgr.prepend_keymap]]
+on = "<A-d>"
+run = "shell 'ripdrag -x -a %s' --orphan"
+desc = "Drag selected files"

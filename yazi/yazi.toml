@@ -1,0 +1,7 @@
+[mgr]
+linemode = "mtime"   # дата изменения справа, как в проводнике; "size" — размер
+
+[open]
+prepend_rules = [
+  { url = "*", use = ["open", "edit", "reveal"] },
+]
