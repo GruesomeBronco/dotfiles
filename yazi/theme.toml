@@ -42,3 +42,8 @@ prepend_conds = [
 	{ if = "dir & hovered", text = "", fg = "#cc8041" },
 	{ if = "dir", text = "", fg = "#cc8041" },
 ]
+
+[filetype]
+prepend_rules = [
+	{ url = "*/", fg = "#d3869b" },
+]
