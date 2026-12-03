@@ -1,11 +1,11 @@
 # Ember Graphite для yazi (под палитру kitty). Откат: удалить этот файл.
 [mgr]
 cwd = { fg = "#d9a35f" }
-find_keyword    = { fg = "#d3869b", bold = true, underline = true }
-find_position   = { fg = "#d3869b", italic = true }
-marker_selected = { fg = "#d3869b", bg = "#d3869b" }
-marker_marked   = { fg = "#e2a4b5", bg = "#e2a4b5" }
-count_selected  = { fg = "#14161b", bg = "#d3869b" }
+find_keyword    = { fg = "#8a929e", bold = true, underline = true }
+find_position   = { fg = "#8a929e", italic = true }
+marker_selected = { fg = "#8a929e", bg = "#8a929e" }
+marker_marked   = { fg = "#aeb5bf", bg = "#aeb5bf" }
+count_selected  = { fg = "#14161b", bg = "#8a929e" }
 
 [indicator]
 parent  = { bg = "#2a2119" }
@@ -14,8 +14,8 @@ current = { bg = "#3a2a1c", bold = true }
 [mode]
 normal_main = { fg = "#14161b", bg = "#cc8041", bold = true }
 normal_alt  = { fg = "#cc8041", bg = "#2a2520" }
-select_main = { fg = "#14161b", bg = "#d3869b", bold = true }
-select_alt  = { fg = "#d3869b", bg = "#2a2520" }
+select_main = { fg = "#14161b", bg = "#8a929e", bold = true }
+select_alt  = { fg = "#8a929e", bg = "#2a2520" }
 
 [tabs]
 active   = { fg = "#14161b", bg = "#cc8041", bold = true }
