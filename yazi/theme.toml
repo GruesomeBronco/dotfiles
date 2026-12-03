@@ -1,0 +1,37 @@
+# Ember Graphite для yazi (под палитру kitty). Откат: удалить этот файл.
+[mgr]
+cwd = { fg = "#d9a35f" }
+
+[indicator]
+parent  = { bg = "#2a2119" }
+current = { bg = "#3a2a1c", bold = true }
+
+[mode]
+normal_main = { fg = "#14161b", bg = "#cc8041", bold = true }
+normal_alt  = { fg = "#cc8041", bg = "#2a2520" }
+
+[tabs]
+active   = { fg = "#14161b", bg = "#cc8041", bold = true }
+inactive = { fg = "#cc8041", bg = "#2a2520" }
+
+[icon]
+prepend_dirs = [
+	{ name = ".config", text = "", fg = "#cc8041" },
+	{ name = ".git", text = "", fg = "#cc8041" },
+	{ name = ".github", text = "", fg = "#cc8041" },
+	{ name = ".npm", text = "", fg = "#cc8041" },
+	{ name = "Desktop", text = "", fg = "#cc8041" },
+	{ name = "Development", text = "", fg = "#cc8041" },
+	{ name = "Documents", text = "", fg = "#cc8041" },
+	{ name = "Downloads", text = "", fg = "#cc8041" },
+	{ name = "Library", text = "", fg = "#cc8041" },
+	{ name = "Movies", text = "", fg = "#cc8041" },
+	{ name = "Music", text = "", fg = "#cc8041" },
+	{ name = "Pictures", text = "", fg = "#cc8041" },
+	{ name = "Public", text = "", fg = "#cc8041" },
+	{ name = "Videos", text = "", fg = "#cc8041" },
+]
+prepend_conds = [
+	{ if = "dir & hovered", text = "", fg = "#cc8041" },
+	{ if = "dir", text = "", fg = "#cc8041" },
+]
