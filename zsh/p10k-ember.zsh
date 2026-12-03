@@ -14,8 +14,4 @@ typeset -g POWERLEVEL9K_STATUS_ERROR_FOREGROUND='#d0603f'
 typeset -g POWERLEVEL9K_STATUS_ERROR_SIGNAL_FOREGROUND='#d0603f'
 typeset -g POWERLEVEL9K_STATUS_ERROR_PIPE_FOREGROUND='#d0603f'
 typeset -g POWERLEVEL9K_TIME_FOREGROUND='#7d8590'
-# Цвета текста git-сегмента зашиты в my_git_formatter (.p10k.zsh) — подменяем их тут.
-if (( $+functions[my_git_formatter] )); then
-  functions[my_git_formatter]=${${${${functions[my_git_formatter]//'%76F'/'%F{#d3869b}'}//'%178F'/'%F{#e6b450}'}//'%39F'/'%F{#e2a4b5}'}//'%196F'/'%F{#d0603f}'}
-fi
 (( ! $+functions[p10k] )) || p10k reload
