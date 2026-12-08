@@ -15,3 +15,6 @@
     ~/.gitconfig: .gitconfig
     ~/.zshenv: zsh/.zshenv
     ~/.config/yazi: yazi
+    ~/.zprofile: zsh/.zprofile
+    ~/.config/hypr: hypr
+    ~/.config/noctalia: noctalia

@@ -1,2 +1,7 @@
 # yazi: плагины ставятся через `ya pkg install` по yazi/package.toml
 yazi/plugins/
+
+# hyprland: machine-specific GPU links (see zsh/.zprofile) and generated files
+hypr/gpu/
+kitty/themes/
+*.bak*
