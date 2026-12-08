@@ -28,5 +28,5 @@ hl.bind("CONTROL + ALT + U", launch_or_focus({ "org.telegram.desktop", "telegram
     { description = "Приложения|Telegram (открыть или перейти)" })
 
 -- Quake-style drop-down kitty on the focused monitor (kitten quick-access-terminal, config in kitty/quick-access-terminal.conf)
-hl.bind("SUPER + grave", hl.dsp.exec_cmd("~/.config/hypr/scripts/kitty-dropdown"),
+hl.bind("SUPER + Return", hl.dsp.exec_cmd("~/.config/hypr/scripts/kitty-dropdown"),
     { description = "Приложения|Выпадающий терминал (quake)" })
