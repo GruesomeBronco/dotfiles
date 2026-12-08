@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Quake-style kitty: toggles show/hide. kitty itself opens it on the active monitor
+# (move_to_active_monitor is on by default). Look & size: ~/.config/kitty/quick-access-terminal.conf
+exec kitten quick-access-terminal --detach
