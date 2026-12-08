@@ -15,6 +15,10 @@ scale = 1.10
 start = [ "clock", "spacer_1", "group:g1" ]
 thickness = 35
 
+    # Bar only on the main monitor (Samsung); hidden on the laptop screen
+    [bar.default.monitor."eDP-1"]
+    enabled = false
+
     [[bar.default.capsule_group]]
     border = ""
     fill = "on_secondary"
