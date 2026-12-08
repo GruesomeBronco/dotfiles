@@ -79,14 +79,15 @@ hl.bind(mainMod .. " + code:86", function() zoomfunction(0.3) end, { repeating =
 ---- LAUNCHER ----
 ------------------
 
-hl.bind(mainMod .. " + Return",     hl.dsp.exec_cmd(launchPrefix .. TERMINAL), { description = "Приложения|Терминал" })
+-- Removed (duplicates or unused): terminal is Ctrl+Alt+T, btop is Ctrl+Esc (kde.lua)
+-- hl.bind(mainMod .. " + Return",     hl.dsp.exec_cmd(launchPrefix .. TERMINAL), { description = "Приложения|Терминал" })
 hl.bind(mainMod .. " + E",          hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER), { description = "Приложения|Файлы (Dolphin)" })
-hl.bind(mainMod .. " + T",          hl.dsp.exec_cmd(launchPrefix .. EDITOR), { description = "Приложения|Текстовый редактор" })
-hl.bind(mainMod .. " + C",          hl.dsp.exec_cmd(launchPrefix .. CALCULATOR), { description = "Приложения|Калькулятор" })
+-- hl.bind(mainMod .. " + T",          hl.dsp.exec_cmd(launchPrefix .. EDITOR), { description = "Приложения|Текстовый редактор" })
+-- hl.bind(mainMod .. " + C",          hl.dsp.exec_cmd(launchPrefix .. CALCULATOR), { description = "Приложения|Калькулятор" })
 hl.bind("XF86Calculator",           hl.dsp.exec_cmd(launchPrefix .. CALCULATOR), { description = "Приложения|Калькулятор" })
 -- Browser: Ctrl+Alt+I in apps.lua (launch or focus)
 -- hl.bind(mainMod .. " + W",          hl.dsp.exec_cmd(launchPrefix .. BROWSER), { description = "Приложения|Браузер" })
-hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e btop"), { description = "Приложения|Системный монитор (btop)" })
+-- hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e btop"), { description = "Приложения|Системный монитор (btop)" })
 hl.bind(mainMod .. " + Z",          hl.dsp.exec_cmd(noctCall .. "settings-toggle"), { description = "Noctalia|Настройки Noctalia" })
 hl.bind(mainMod .. " + X",          hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"), { description = "Noctalia|Центр управления" })
 -- Super+Space switches keyboard layout (xkb grp:win_space_toggle in inputs.lua); launcher is on Super tap / Alt+Space (kde.lua)
