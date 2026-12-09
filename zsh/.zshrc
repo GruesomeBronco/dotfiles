@@ -38,3 +38,7 @@ export NODE_OPTIONS="--max-old-space-size=8192"
 
 # ls: directories in pink (magenta = palette secondary) instead of default blue/grey
 export LS_COLORS="di=01;35"
+
+# VS Code as default editor (git commit, sudoedit, crontab -e ...): waits until the tab is closed
+export EDITOR="code --wait"
+export VISUAL="$EDITOR"
