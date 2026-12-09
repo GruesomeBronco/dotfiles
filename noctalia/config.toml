@@ -100,7 +100,7 @@ directory = "~/dotfiles/wallpapers"
 
 [dock]
 enabled = true
-active_monitor_only = true
+active_monitor_only = false
 reserve_space = false
 smart_auto_hide = true
 show_dots = true

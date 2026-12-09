@@ -88,3 +88,25 @@ hl.bind("CONTROL + ALT + SHIFT + Left",  function() step_with_window(-1) end, { 
 -- Super+wheel: scroll through desktops
 hl.bind("SUPER + mouse_up",   function() step(1) end, { description = "Рабочие столы|Следующий стол (колесо)" })
 hl.bind("SUPER + mouse_down", function() step(-1) end, { description = "Рабочие столы|Предыдущий стол (колесо)" })
+
+-- Keep monitors in sync whatever changed the desktop (dock click, Alt+Tab, window switcher, focusing
+-- a window on another desktop): when a monitor lands on desktop N, the other monitors follow to N.
+local syncing = false
+hl.on("workspace.active", function()
+    if syncing then return end
+    local ws = hl.get_active_workspace()
+    if not ws or not ws.id then return end
+    local n = ws.id % 10
+    if ws.id < 1 or ws.id > 20 or n < 1 or n > DESKTOPS then return end
+    local active = hl.get_active_monitor()
+    local active_name = active and active.name
+    syncing = true
+    for _, m in ipairs(MONITORS) do
+        local mon = hl.get_monitor(m.name)
+        if m.name ~= active_name and mon and mon.active_workspace and mon.active_workspace.id ~= m.offset + n then
+            hl.dispatch(hl.dsp.focus({ workspace = m.offset + n }))
+            hl.dispatch(hl.dsp.focus({ workspace = ws.id }))  -- give focus back to where it was
+        end
+    end
+    syncing = false
+end)
