@@ -33,6 +33,9 @@ launch_apps_as_systemd_services = true
 polkit_agent = true
 settings_show_advanced = true
 
+    [shell.launcher]
+    layout = "simple"
+
     [shell.greeter_sync]
     auto_sync = false
 
@@ -85,6 +88,12 @@ settings_show_advanced = true
 [system.monitor]
 gpu_poll_seconds = 2
 
+[battery]
+warning_threshold = 25
+
+[bluetooth]
+connect_when_enabled = true
+
 [theme]
 mode = "dark"
 # Fixed palette: copper #cc8041 + pink #d3869b on graphite (noctalia/palettes/EmberGraphite.json)
@@ -97,6 +106,9 @@ wallpaper_scheme = "m3-content"
 
 [wallpaper]
 directory = "~/dotfiles/wallpapers"
+
+    [wallpaper.default]
+    path = "~/dotfiles/wallpapers/wallhaven-g8jxe7.jpg"
 
 [dock]
 enabled = true
