@@ -41,10 +41,15 @@ local function go_to_desktop(n)
     hl.dispatch(hl.dsp.focus({ workspace = offset_of(active_name) + n }))
 end
 
-local function move_window_to_desktop(n)
+local function move_window_to_desktop(n, follow)
     local active = hl.get_active_monitor()
     local off = offset_of(active and active.name or MONITORS[1].name)
-    hl.dispatch(hl.dsp.window.move({ workspace = off + n }))
+    if follow == false then
+        hl.dispatch(hl.dsp.window.move({ workspace = off + n, follow = false }))
+    else
+        hl.dispatch(hl.dsp.window.move({ workspace = off + n }))
+        go_to_desktop(n)  -- keep the other monitor in sync too
+    end
 end
 
 local function step(delta)
@@ -52,8 +57,10 @@ local function step(delta)
     go_to_desktop(n)
 end
 
--- Drop the preset's per-monitor workspace binds that clash with these
-for _, k in ipairs({ "SUPER + CONTROL + Right", "SUPER + CONTROL + Left" }) do hl.unbind(k) end
+local function step_with_window(delta)
+    local n = (current_desktop() - 1 + delta) % DESKTOPS + 1
+    move_window_to_desktop(n)
+end
 
 for n = 1, DESKTOPS do
     hl.bind("CONTROL + F" .. n,          function() go_to_desktop(n) end, { description = "Рабочие столы|Перейти на стол 1–4" }) -- KDE: Ctrl+F1..F4
@@ -68,3 +75,16 @@ end
 -- Ctrl+Alt+Left/Right: previous/next desktop (Super+Ctrl+arrows left unbound)
 hl.bind("CONTROL + ALT + Right", function() step(1) end, { description = "Рабочие столы|Следующий стол" })
 hl.bind("CONTROL + ALT + Left",  function() step(-1) end, { description = "Рабочие столы|Предыдущий стол" })
+
+-- Super+Alt+1..4: send the window to desktop N and stay here
+for n = 1, DESKTOPS do
+    hl.bind("SUPER + ALT + code:" .. (9 + n), function() move_window_to_desktop(n, false) end, { description = "Рабочие столы|Отправить окно на стол 1–4 (без перехода)" })
+end
+
+-- Ctrl+Alt+Shift+Left/Right: take the window to the previous/next desktop
+hl.bind("CONTROL + ALT + SHIFT + Right", function() step_with_window(1) end, { description = "Рабочие столы|Окно на следующий стол" })
+hl.bind("CONTROL + ALT + SHIFT + Left",  function() step_with_window(-1) end, { description = "Рабочие столы|Окно на предыдущий стол" })
+
+-- Super+wheel: scroll through desktops
+hl.bind("SUPER + mouse_up",   function() step(1) end, { description = "Рабочие столы|Следующий стол (колесо)" })
+hl.bind("SUPER + mouse_down", function() step(-1) end, { description = "Рабочие столы|Предыдущий стол (колесо)" })
