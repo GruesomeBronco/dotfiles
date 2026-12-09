@@ -1,0 +1,6 @@
+# Ember Graphite accents for yazi (pink = palette secondary #d3869b)
+
+[indicator]
+# hovered row: pink bar with dark text instead of the default grey reversed bar
+parent  = { fg = "#161413", bg = "#d3869b" }
+current = { fg = "#161413", bg = "#d3869b", bold = true }
