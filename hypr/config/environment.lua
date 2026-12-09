@@ -11,7 +11,7 @@
 
 -- Session is started without UWSM, so the variables from ~/.config/uwsm/env go here
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
-hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+hl.env("QT_QPA_PLATFORMTHEME", "kde")  -- KDE apps (Dolphin etc.) read kdeglobals: Breeze + Noctalia colours; qt6ct ignored them
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("HYPRCURSOR_THEME", "Bibata-Modern-Ice")
 hl.env("HYPRCURSOR_SIZE", "24")
