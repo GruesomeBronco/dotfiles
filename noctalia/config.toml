@@ -87,11 +87,24 @@ gpu_poll_seconds = 2
 
 [theme]
 mode = "dark"
-source = "wallpaper"
-wallpaper_scheme = "m3-tonal-spot"
+# Fixed palette: copper #cc8041 + pink #d3869b on graphite (noctalia/palettes/EmberGraphite.json)
+source = "custom"
+custom_palette = "EmberGraphite"
+wallpaper_scheme = "m3-content"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "kcolorscheme", "kitty", "qt", "alacritty" ]
+    builtin_ids = [ "alacritty", "btop", "gtk3", "gtk4", "hyprland", "kcolorscheme", "kitty", "qt" ]
+
+[wallpaper]
+directory = "~/Pictures/Wallpapers"
+
+[dock]
+enabled = true
+active_monitor_only = true
+reserve_space = false
+smart_auto_hide = true
+show_dots = true
+auto_hide_reveal_delay_ms = 200
 
 [widget.clock]
 color = "secondary"
