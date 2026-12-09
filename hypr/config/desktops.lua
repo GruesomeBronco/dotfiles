@@ -111,3 +111,23 @@ hl.on("workspace.active", function(ws)
     end
     syncing = false
 end)
+
+-- Show desktop (Super+D, like Windows/KDE): both monitors jump to an empty workspace
+-- (10 on the main monitor, 20 on the laptop); press again to come back to the desktop you were on.
+-- Hyprland has no real minimize, so windows stay where they are, just out of view.
+for _, m in ipairs(MONITORS) do
+    hl.workspace_rule({ workspace = tostring(m.offset + 10), monitor = m.name })
+end
+
+local shown_from = nil
+hl.bind("SUPER + D", function()
+    local ws = hl.get_active_workspace()
+    local on_empty = ws and ws.id and ws.id % 10 == 0
+    if on_empty and shown_from then
+        go_to_desktop(shown_from)
+        shown_from = nil
+    else
+        shown_from = current_desktop()
+        go_to_desktop(10)
+    end
+end, { description = "Рабочие столы|Показать рабочий стол (повтор — вернуться)" })

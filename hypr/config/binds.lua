@@ -17,7 +17,8 @@ end
 hl.bind(mainMod .. " + Escape",      hl.dsp.exec_cmd("hyprctl kill"), { description = "Окна|Убить зависшее окно (клик по окну)" })
 hl.bind(mainMod .. " + Q",           hl.dsp.window.close(), { description = "Окна|Закрыть окно" })
 hl.bind(mainMod .. " + ALT + Space", hl.dsp.window.float({ action = "toggle" }), { description = "Окна|Плавающее ↔ в сетке" })
-hl.bind(mainMod .. " + D",           hl.dsp.window.fullscreen({ mode = 1 }), { description = "Окна|Развернуть (бар остаётся)" })
+-- Super+D is "show desktop" (desktops.lua); maximize stays on Super+PageUp (kde.lua)
+-- hl.bind(mainMod .. " + D",           hl.dsp.window.fullscreen({ mode = 1 }), { description = "Окна|Развернуть (бар остаётся)" })
 hl.bind(mainMod .. " + F",           hl.dsp.window.fullscreen(), { description = "Окна|Полный экран" })
 hl.bind(mainMod .. " + J",           hl.dsp.layout("togglesplit"), { description = "Окна|Сменить направление деления" })
 
