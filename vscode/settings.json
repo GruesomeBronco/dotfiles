@@ -39,4 +39,5 @@
     "update.mode": "none",
     "workbench.startupEditor": "none",
     "explorer.confirmPasteNative": false,
+    "claudeCode.newLook": true,
 }
