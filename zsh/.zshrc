@@ -35,3 +35,6 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 export NODE_OPTIONS="--max-old-space-size=8192"
+
+# ls: directories in pink (magenta = palette secondary) instead of default blue/grey
+export LS_COLORS="di=01;35"
