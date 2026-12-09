@@ -8,6 +8,7 @@
       черновой: кремовый фон `#f4efe6`, медь `#a8612a`; бар при `theme-mode-set light` остался тёмным
 - [ ] Потом: смена светлая/тёмная по времени (таймер systemd + `noctalia msg theme-mode-set`)
       и обои по папкам через `[wallpaper] directory_light` / `directory_dark`
+- [ ] yazi: синие акценты (иконки папок `#03a9f4`, вкладки, режим, рамки) перевести в медь/розовый (`yazi/theme.toml`)
 - [ ] Подобрать темы в той же гамме для приложений, которые Noctalia не красит:
       VS Code, Vivaldi, Telegram, Obsidian
 
