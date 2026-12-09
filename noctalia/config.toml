@@ -107,21 +107,21 @@ show_dots = true
 auto_hide_reveal_delay_ms = 200
 
 [widget.clock]
-color = "secondary"
+color = "on_surface"
 format = "{:%H:%M  %d.%m.%Y}"
 
 [widget.launcher]
-color = "secondary"
+color = "on_surface"
 
 [widget.media]
 hide_when_no_media = true
 title_scroll = "on_hover"
 
 [widget.network]
-color = "secondary"
+color = "on_surface"
 
 [widget.notifications]
-color = "secondary"
+color = "on_surface"
 
 [widget.session]
 color = "error"
@@ -148,7 +148,7 @@ capsule = true
 capsule_fill = "on_secondary"
 
 [widget.volume]
-color = "secondary"
+color = "on_surface"
 
 [widget.workspaces]
 active_pill_size = 2.5
