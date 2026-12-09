@@ -129,3 +129,6 @@ hl.layer_rule({
 
 -- Keybind cheatsheet (Super+F1, hypr/scripts/keybinds.py): floating, centered
 hl.window_rule({ match = { class = "^vivaldi-.*hypr-keybinds.*$" }, float = true, center = true, size = { "monitor_w*0.75", "monitor_h*0.8" } })
+
+-- Bitwarden extension pop-out window from Vivaldi: small floating window, centered
+hl.window_rule({ match = { class = "^vivaldi-.*$", initial_title = "^Bitwarden - Vivaldi$" }, float = true, center = true, size = { 420, 640 } })
