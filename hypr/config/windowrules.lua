@@ -126,3 +126,6 @@ hl.layer_rule({
   blur = true,
   blur_popups = true,
 })
+
+-- Keybind cheatsheet (Super+F1, hypr/scripts/keybinds.py): floating, centered
+hl.window_rule({ match = { class = "^vivaldi-.*hypr-keybinds.*$" }, float = true, center = true, size = { "monitor_w*0.75", "monitor_h*0.8" } })
