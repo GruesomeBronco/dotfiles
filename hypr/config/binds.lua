@@ -34,9 +34,9 @@ hl.bind(mainMod .. " + SHIFT + Up",                   hl.dsp.window.move({ direc
 hl.bind(mainMod .. " + SHIFT + Right",                hl.dsp.window.move({ direction = "r" }), { description = "Окна|Сдвинуть окно вправо" })
 hl.bind(mainMod .. " + SHIFT + Left",                 hl.dsp.window.move({ direction = "l" }), { description = "Окна|Сдвинуть окно влево" })
 hl.bind(mainMod .. " + SHIFT + Down",                 hl.dsp.window.move({ direction = "d" }), { description = "Окна|Сдвинуть окно вниз" })
-hl.bind(mainMod .. " + SHIFT + " .. digitCode(1),     hl.dsp.window.move({ monitor = MONITOR1 }), { description = "Мониторы|Окно на монитор 1" })
-hl.bind(mainMod .. " + SHIFT + " .. digitCode(2),     hl.dsp.window.move({ monitor = MONITOR2 }), { description = "Мониторы|Окно на монитор 2" })
-hl.bind(mainMod .. " + SHIFT + " .. digitCode(3),     hl.dsp.window.move({ monitor = MONITOR3 }), { description = "Мониторы|Окно на монитор 3" })
+-- hl.bind(mainMod .. " + SHIFT + " .. digitCode(1),     hl.dsp.window.move({ monitor = MONITOR1 }), { description = "Мониторы|Окно на монитор 1" })  -- replaced by shared desktops (desktops.lua)
+-- hl.bind(mainMod .. " + SHIFT + " .. digitCode(2),     hl.dsp.window.move({ monitor = MONITOR2 }), { description = "Мониторы|Окно на монитор 2" })  -- replaced by shared desktops (desktops.lua)
+-- hl.bind(mainMod .. " + SHIFT + " .. digitCode(3),     hl.dsp.window.move({ monitor = MONITOR3 }), { description = "Мониторы|Окно на монитор 3" })  -- replaced by shared desktops (desktops.lua)
 hl.bind(mainMod .. " + SHIFT + mouse_up",             hl.dsp.window.move({ monitor   = "-1" }), { description = "Мониторы|Окно на предыдущий монитор" })
 hl.bind(mainMod .. " + SHIFT + mouse_down",           hl.dsp.window.move({ monitor   = "+1" }), { description = "Мониторы|Окно на следующий монитор" })
 hl.bind(mainMod .. " + CONTROL + SHIFT + Right",      hl.dsp.window.move({ workspace = "m+1" }), { description = "Мониторы|Окно на след. стол этого монитора" })
@@ -139,9 +139,9 @@ hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-cen
 -------------------------------
 
 -- Focus on monitors
-hl.bind(mainMod .. " + " .. digitCode(1), hl.dsp.focus({ monitor = MONITOR1 }), { description = "Мониторы|Фокус на монитор 1" })
-hl.bind(mainMod .. " + " .. digitCode(2), hl.dsp.focus({ monitor = MONITOR2 }), { description = "Мониторы|Фокус на монитор 2" })
-hl.bind(mainMod .. " + " .. digitCode(3), hl.dsp.focus({ monitor = MONITOR3 }), { description = "Мониторы|Фокус на монитор 3" })
+-- hl.bind(mainMod .. " + " .. digitCode(1), hl.dsp.focus({ monitor = MONITOR1 }), { description = "Мониторы|Фокус на монитор 1" })  -- replaced by shared desktops (desktops.lua)
+-- hl.bind(mainMod .. " + " .. digitCode(2), hl.dsp.focus({ monitor = MONITOR2 }), { description = "Мониторы|Фокус на монитор 2" })  -- replaced by shared desktops (desktops.lua)
+-- hl.bind(mainMod .. " + " .. digitCode(3), hl.dsp.focus({ monitor = MONITOR3 }), { description = "Мониторы|Фокус на монитор 3" })  -- replaced by shared desktops (desktops.lua)
 
 -- Focus on workspace number
 -- Absolute

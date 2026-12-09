@@ -59,5 +59,12 @@ for n = 1, DESKTOPS do
     hl.bind("CONTROL + F" .. n,          function() go_to_desktop(n) end, { description = "Рабочие столы|Перейти на стол 1–4" }) -- KDE: Ctrl+F1..F4
     hl.bind("SUPER + CONTROL + F" .. n,  function() move_window_to_desktop(n) end, { description = "Рабочие столы|Перенести окно на стол 1–4" }) -- move window to desktop
 end
-hl.bind("SUPER + CONTROL + Right", function() step(1) end, { description = "Рабочие столы|Следующий стол" })
-hl.bind("SUPER + CONTROL + Left",  function() step(-1) end, { description = "Рабочие столы|Предыдущий стол" })
+-- Super+1..4 / Super+Shift+1..4 (code:10..13 = digit row, works on any layout)
+for n = 1, DESKTOPS do
+    hl.bind("SUPER + code:" .. (9 + n),         function() go_to_desktop(n) end, { description = "Рабочие столы|Перейти на стол 1–4" })
+    hl.bind("SUPER + SHIFT + code:" .. (9 + n), function() move_window_to_desktop(n) end, { description = "Рабочие столы|Перенести окно на стол 1–4" })
+end
+
+-- Ctrl+Alt+Left/Right: previous/next desktop (Super+Ctrl+arrows left unbound)
+hl.bind("CONTROL + ALT + Right", function() step(1) end, { description = "Рабочие столы|Следующий стол" })
+hl.bind("CONTROL + ALT + Left",  function() step(-1) end, { description = "Рабочие столы|Предыдущий стол" })
