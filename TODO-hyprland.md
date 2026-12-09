@@ -1,12 +1,13 @@
 # Hyprland + Noctalia — что ещё сделать
 
 ## Тема и цвета
-- [ ] Палитра медь `#cc8041` + розовый `#d3869b` вместо синевы
-- [ ] Обои: положить в `~/Pictures/Wallpapers`, указать папку в Noctalia (`[wallpaper] directory`)
-- [ ] Схема генерации палитры: попробовать **M3 Content** вместо M3 Tonal Spot
-      (Super+Z → Appearance → Wallpaper Generation Scheme)
-- [ ] Включить шаблон Noctalia `hyprland`, чтобы рамки окон тоже брали цвета из обоев
-      (сейчас бирюзовые из `hypr/config/colors.lua`)
+- [x] Палитра медь `#cc8041` + розовый `#d3869b`: своя палитра Ember Graphite (`noctalia/palettes/EmberGraphite.json`)
+- [x] Шаблон Noctalia `hyprland` включён, рамки окон в цветах палитры
+- [ ] Обои для тёмной темы: оставить только 2 (выбор за мной), остальные кандидаты удалить
+- [ ] **Светлую тему переделать кардинально** (позже). Сейчас в EmberGraphite.json светлый вариант
+      черновой: кремовый фон `#f4efe6`, медь `#a8612a`; бар при `theme-mode-set light` остался тёмным
+- [ ] Потом: смена светлая/тёмная по времени (таймер systemd + `noctalia msg theme-mode-set`)
+      и обои по папкам через `[wallpaper] directory_light` / `directory_dark`
 - [ ] Подобрать темы в той же гамме для приложений, которые Noctalia не красит:
       VS Code, Vivaldi, Telegram, Obsidian
 
