@@ -29,7 +29,10 @@ local function current_desktop()
     return n
 end
 
+local syncing = false
+
 local function go_to_desktop(n)
+    syncing = true
     local active = hl.get_active_monitor()
     local active_name = active and active.name or MONITORS[1].name
     -- other monitors first, the active one last, so focus stays where it was
@@ -39,6 +42,7 @@ local function go_to_desktop(n)
         end
     end
     hl.dispatch(hl.dsp.focus({ workspace = offset_of(active_name) + n }))
+    syncing = false
 end
 
 local function move_window_to_desktop(n, follow)
@@ -91,21 +95,18 @@ hl.bind("SUPER + mouse_down", function() step(-1) end, { description = "Рабо
 
 -- Keep monitors in sync whatever changed the desktop (dock click, Alt+Tab, window switcher, focusing
 -- a window on another desktop): when a monitor lands on desktop N, the other monitors follow to N.
-local syncing = false
-hl.on("workspace.active", function()
-    if syncing then return end
-    local ws = hl.get_active_workspace()
-    if not ws or not ws.id then return end
+-- Uses the workspace from the event itself: hl.get_active_workspace() is not updated yet at that point.
+hl.on("workspace.active", function(ws)
+    if syncing or not ws or not ws.id then return end
     local n = ws.id % 10
     if ws.id < 1 or ws.id > 20 or n < 1 or n > DESKTOPS then return end
-    local active = hl.get_active_monitor()
-    local active_name = active and active.name
+    local here = ws.monitor and ws.monitor.name
     syncing = true
     for _, m in ipairs(MONITORS) do
         local mon = hl.get_monitor(m.name)
-        if m.name ~= active_name and mon and mon.active_workspace and mon.active_workspace.id ~= m.offset + n then
-            hl.dispatch(hl.dsp.focus({ workspace = m.offset + n }))
-            hl.dispatch(hl.dsp.focus({ workspace = ws.id }))  -- give focus back to where it was
+        if m.name ~= here and mon and mon.active_workspace and mon.active_workspace.id ~= m.offset + n then
+            local target = hl.get_workspace(m.offset + n)
+            if target then mon:set_workspace(target) end  -- switch that monitor without moving focus
         end
     end
     syncing = false
