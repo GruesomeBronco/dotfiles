@@ -16,3 +16,4 @@
     ~/.zprofile: zsh/.zprofile
     ~/.config/hypr: hypr
     ~/.config/noctalia: noctalia
+    ~/.local/state/noctalia/settings.toml: noctalia-state/settings.toml
