@@ -106,6 +106,10 @@ smart_auto_hide = true
 show_dots = true
 auto_hide_reveal_delay_ms = 200
 
+# Dock only on the main monitor (Samsung); it still lists apps from both monitors
+[dock.monitor."eDP-1"]
+enabled = false
+
 [widget.clock]
 color = "on_surface"
 format = "{:%H:%M  %d.%m.%Y}"
