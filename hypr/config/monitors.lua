@@ -16,5 +16,5 @@ hl.monitor({
 
 -- Per-monitor scale and fixed positions: laptop on the left, Samsung on the right
 -- (with "auto" the order depends on which GPU is primary)
-hl.monitor({ output = "eDP-1",    mode = "preferred", position = "0x0", scale = "1" })
-hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "1920x0", scale = "1.25" })
+hl.monitor({ output = "eDP-1",    mode = "preferred", position = "0x0", scale = "1.25" })
+hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "1536x0", scale = "1.333333" })
