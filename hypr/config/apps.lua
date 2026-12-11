@@ -22,7 +22,7 @@ hl.bind("CONTROL + ALT + P", launch_or_focus({ "code", "code-oss", "com.microsof
     { description = "Приложения|VS Code (открыть или перейти)" })
 hl.bind("CONTROL + ALT + I", launch_or_focus({ "vivaldi-stable", "vivaldi" }, "vivaldi"),
     { description = "Приложения|Vivaldi (открыть или перейти)" })
-hl.bind("CONTROL + ALT + O", launch_or_focus({ "obsidian" }, "obsidian"),
+hl.bind("CONTROL + ALT + O", launch_or_focus({ "md.obsidian.obsidian", "obsidian" }, "obsidian"),
     { description = "Приложения|Obsidian (открыть или перейти)" })
 hl.bind("CONTROL + ALT + U", launch_or_focus({ "org.telegram.desktop", "telegramdesktop", "telegram-desktop" }, "telegram-desktop"),
     { description = "Приложения|Telegram (открыть или перейти)" })
