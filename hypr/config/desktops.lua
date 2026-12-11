@@ -137,3 +137,56 @@ hl.bind("SUPER + D", function()
         go_to_desktop(10)
     end
 end, { description = "Рабочие столы|Показать рабочий стол (повтор — вернуться)" })
+
+-- Super+Up: maximize the active window (bar stays) and send the other windows of this desktop
+-- to the same desktop on the other monitor (workspace N <-> 10+N). Press again on the same
+-- window: restore its size and bring those windows back.
+local function addr_of(w)
+    local a = w.address
+    if not a:match("^0x") then a = "0x" .. a end
+    return "address:" .. a
+end
+
+local focus_state = nil  -- { addr, ws, moved = { addr, ... } }
+
+local function focus_mode()
+    local w = hl.get_active_window()
+    if not w or not w.workspace or not w.workspace.id then return end
+    local addr = addr_of(w)
+
+    if focus_state and focus_state.addr == addr then
+        if w.fullscreen and w.fullscreen ~= 0 then
+            hl.dispatch(hl.dsp.window.fullscreen({ mode = 1 }))
+        end
+        local alive = {}
+        for _, o in ipairs(hl.get_windows()) do alive[addr_of(o)] = true end
+        for _, a in ipairs(focus_state.moved) do
+            if alive[a] then
+                hl.dispatch(hl.dsp.window.move({ workspace = focus_state.ws, follow = false, window = a }))
+            end
+        end
+        focus_state = nil
+        return
+    end
+
+    local ws = w.workspace.id
+    local target = nil
+    if ws >= 1 and ws <= 10 then target = ws + 10 elseif ws >= 11 and ws <= 20 then target = ws - 10 end
+
+    local moved = {}
+    if target then
+        for _, o in ipairs(hl.get_windows()) do
+            local a = addr_of(o)
+            if a ~= addr and o.mapped and not o.pinned and o.workspace and o.workspace.id == ws then
+                hl.dispatch(hl.dsp.window.move({ workspace = target, follow = false, window = a }))
+                table.insert(moved, a)
+            end
+        end
+    end
+    if not w.fullscreen or w.fullscreen == 0 then
+        hl.dispatch(hl.dsp.window.fullscreen({ mode = 1 }))
+    end
+    focus_state = { addr = addr, ws = ws, moved = moved }
+end
+
+hl.bind("SUPER + Up", focus_mode, { description = "Окна|Развернуть, остальные на другой монитор (повтор вернёт)" })

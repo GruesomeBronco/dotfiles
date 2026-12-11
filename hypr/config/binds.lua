@@ -25,7 +25,8 @@ hl.bind(mainMod .. " + J",           hl.dsp.layout("togglesplit"), { description
 -- Change focus
 hl.bind(mainMod .. " + Left",  hl.dsp.focus({ direction = "left" }), { description = "Окна|Фокус влево" })
 hl.bind(mainMod .. " + Right", hl.dsp.focus({ direction = "right" }), { description = "Окна|Фокус вправо" })
-hl.bind(mainMod .. " + Up",    hl.dsp.focus({ direction = "up" }), { description = "Окна|Фокус вверх" })
+-- Super+Up is "focus mode" (desktops.lua)
+-- hl.bind(mainMod .. " + Up",    hl.dsp.focus({ direction = "up" }), { description = "Окна|Фокус вверх" })
 hl.bind(mainMod .. " + Down",  hl.dsp.focus({ direction = "down" }), { description = "Окна|Фокус вниз" })
 hl.bind("ALT + Tab",           hl.dsp.window.cycle_next(), { description = "Окна|Следующее окно" })
 hl.bind(mainMod .. " + Tab",   hl.dsp.exec_cmd(noctCall .. "window-switcher"), { description = "Noctalia|Переключатель окон" })
