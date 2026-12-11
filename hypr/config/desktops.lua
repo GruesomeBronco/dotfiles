@@ -190,3 +190,29 @@ local function focus_mode()
 end
 
 hl.bind("SUPER + Up", focus_mode, { description = "Окна|Развернуть, остальные на другой монитор (повтор вернёт)" })
+
+-- Default desktops for some apps (soft): a NEW window of the app opens on desktop N of the monitor
+-- you are on and that desktop is shown; afterwards the window can be moved anywhere.
+-- Floating windows (dialogs, pop-ups, Bitwarden, Super+F1 cheatsheet) are left alone.
+local APP_DESKTOPS = {
+    ["com.anthropic.claude"]  = 1,
+    ["vivaldi-stable"]        = 2,
+    ["md.obsidian.obsidian"]  = 3,
+    ["code"]                  = 4,
+    ["code-oss"]              = 4,
+    ["com.microsoft.vscode"]  = 4,
+}
+
+hl.on("window.open", function(w)
+    if not w or w.floating then return end
+    local n = APP_DESKTOPS[(w.class or ""):lower()]
+    if not n then return end
+    local mon = hl.get_active_monitor()
+    local ws = offset_of(mon and mon.name or MONITORS[1].name) + n
+    if w.workspace and w.workspace.id == ws then return end
+    local a = w.address
+    if not a:match("^0x") then a = "0x" .. a end
+    hl.dispatch(hl.dsp.window.move({ workspace = ws, follow = false, window = "address:" .. a }))
+    go_to_desktop(n)
+    hl.dispatch(hl.dsp.focus({ window = "address:" .. a }))
+end)
