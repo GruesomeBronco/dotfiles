@@ -76,6 +76,12 @@ for n = 1, DESKTOPS do
     hl.bind("SUPER + SHIFT + code:" .. (9 + n), function() move_window_to_desktop(n) end, { description = "Рабочие столы|Перенести окно на стол 1–4" })
 end
 
+-- Super+Numpad 1..4 (code:87,88,89,83 = KP_1..KP_4, works with NumLock on or off)
+local NUMPAD = { 87, 88, 89, 83 }
+for n = 1, DESKTOPS do
+    hl.bind("SUPER + code:" .. NUMPAD[n], function() go_to_desktop(n) end, { description = "Рабочие столы|Перейти на стол 1–4 (Numpad)" })
+end
+
 -- Ctrl+Alt+Left/Right: previous/next desktop (Super+Ctrl+arrows left unbound)
 hl.bind("CONTROL + ALT + Right", function() step(1) end, { description = "Рабочие столы|Следующий стол" })
 hl.bind("CONTROL + ALT + Left",  function() step(-1) end, { description = "Рабочие столы|Предыдущий стол" })
